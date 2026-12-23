@@ -3,6 +3,8 @@ eclipse.project.name = appName + '-core'
 
 dependencies {
   api "com.badlogicgames.gdx:gdx:$gdxVersion"
+  testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+  testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.10.2"
 
   if(enableGraalNative == 'true') {
     implementation "io.github.berstanio:gdx-svmhelper-annotations:$graalHelperVersion"
@@ -11,4 +13,21 @@ dependencies {
 
 jar {
   duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+test {
+  useJUnitPlatform()
+  failOnNoDiscoveredTests = false
+}
+
+tasks.register('coreGameplaySmokeTest', JavaExec) {
+  dependsOn testClasses
+  mainClass = 'com.mazerunner.CoreGameplaySelfTest'
+  classpath = sourceSets.test.runtimeClasspath
+}
+
+tasks.register('screensSmokeTest', JavaExec) {
+  dependsOn testClasses
+  mainClass = 'com.mazerunner.ScreensSelfTest'
+  classpath = sourceSets.test.runtimeClasspath
 }
